@@ -1,0 +1,57 @@
+<%- include('./partials/header'); %>
+
+<div class="container mt-5">
+  <h1 class="mb-4">Resultado para: <%= termo %></h1>
+
+  <% if(imagens.length > 0) { %>
+
+  <div id="carouselExample" class="carousel slide">
+    <div class="carousel-inner">
+      <% imagens.forEach((img, index) => { %>
+
+      <div class="carousel-item <%= index === 0 ? 'active' : '' %>">
+        <img
+          src="<%= img.url %>"
+          class="d-block w-100 rounded"
+          style="height: 500px; object-fit: cover"
+        />
+
+        <div class="bg-dark p-3">
+          <h5><%= img.title %></h5>
+
+          <p><%= img.date %></p>
+        </div>
+      </div>
+
+      <% }) %>
+    </div>
+
+    <button
+      class="carousel-control-prev"
+      type="button"
+      data-bs-target="#carouselExample"
+      data-bs-slide="prev"
+    >
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button
+      class="carousel-control-next"
+      type="button"
+      data-bs-target="#carouselExample"
+      data-bs-slide="next"
+    >
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+
+  <% } else { %>
+
+  <div class="alert alert-danger">Nenhuma imagem encontrada.</div>
+
+  <% } %>
+
+  <a href="/" class="btn btn-light mt-4"> Voltar </a>
+</div>
+
+<%- include('./partials/footer'); %>

@@ -1,0 +1,21 @@
+<%- include('./partials/header'); %>
+
+<div class="container mt-5">
+  <div class="card p-4 bg-secondary">
+    <h1 class="mb-4">NASA APOD</h1>
+
+    <form action="/search" method="POST">
+      <input
+        type="text"
+        name="termo"
+        class="form-control mb-3"
+        placeholder="Digite um astro (moon, mars, sun...)"
+        required
+      />
+
+      <button class="btn btn-primary">Buscar</button>
+    </form>
+  </div>
+</div>
+
+<%- include('./partials/footer'); %>
